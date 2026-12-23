@@ -1,0 +1,10 @@
+{
+ "allowed": {},
+ "counts": {
+  "labels still Japanese": 0,
+  "labels wider than the Japanese in a window nobody has seen": 26,
+  "dialogue records still Japanese": 0,
+  "system strings wider than the Japanese in a window not measured": 33,
+  "system strings still Japanese": 2
+ }
+}

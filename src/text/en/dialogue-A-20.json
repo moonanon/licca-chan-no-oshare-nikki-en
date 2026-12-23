@@ -1,0 +1,20 @@
+{
+ "0047:7391": "{c:1002}{c:1201}[Licca: Offense]\n{c:1000}{c:1202}Munakata moved. Position: ",
+ "0047:7428": ".{ask}",
+ "0047:7440": "{c:1002}{c:1201}[Licca: Offense]\n{c:1000}{c:1202}(Thwack!){p}{c:1002}{c:1201}[Licca: Offense]\n{c:1000}{c:1202}Licca's shot lands beautifully!{ask}",
+ "0047:7525": "{c:1002}{c:1201}[Licca: Offense]\n{c:1000}{c:1202}Whoa, I never expected that... Well, my mistake, my mistake.{ask}",
+ "0047:7585": "{c:1002}{c:1201}[Licca: Offense]\n{c:1000}{c:1202}Munakata barely returned Licca's shot.{ask}",
+ "0047:7640": "{c:1002}{c:1201}[Licca: Offense]\n{c:1000}{c:1202}Oh... I misjudged it a little.{p}{c:1002}{c:1201}[Licca: Offense]\n{c:1000}{c:1202}All I can do is return it.{ask}",
+ "0047:7742": "{c:1002}{c:1201}[Licca: Offense]\n{c:1000}{c:1202}All right, just the course I expected!{p}{c:1002}{c:1201}[Licca: Offense]\n{c:1000}{c:1202}Now it's my turn to attack!!{ask}",
+ "0047:7840": "{c:1003}{c:1201}[Licca: Defense]\n{c:1000}{c:1202}Licca barely managed to hit it back.{p}{c:1003}{c:1201}[Licca: Defense]\n{c:1000}{c:1202}The ball wobbles over into the opponent's court.{ask}",
+ "0047:7939": "{c:1003}{c:1201}[Licca: Defense]\n{c:1000}{c:1202}Munakata is trying to hit back the ball flying right at him!{ask}",
+ "0047:8007": "{c:1003}{c:1201}[Licca: Defense]\n{c:1000}{c:1202}Where should I move?{ask}",
+ "0047:8048": "{c:1003}{c:1201}[Licca: Defense]\n{c:1000}{c:1202}Munakata hit the ball! Target: ",
+ "0047:8094": "!{ask}",
+ "0047:8105": "{c:1003}{c:1201}[Licca: Defense]\n{c:1000}{c:1202}(Thwack!){p}{c:1003}{c:1201}[Licca: Defense]\n{c:1000}{c:1202}Munakata's shot lands beautifully!{ask}",
+ "0047:8194": "{c:1003}{c:1201}[Licca: Defense]\n{c:1000}{c:1202}Very good, that one went in.{ask}",
+ "0047:8236": "{c:1003}{c:1201}[Licca: Defense]\n{c:1000}{c:1202}I never expected that...{p}{c:1003}{c:1201}[Licca: Defense]\n{c:1000}{c:1202}I guessed completely wrong. What a letdown.{ask}",
+ "0047:8330": "{c:1003}{c:1201}[Licca: Defense]\n{c:1000}{c:1202}Licca barely returned Munakata's shot.{ask}",
+ "0047:8386": "{c:1003}{c:1201}[Licca: Defense]\n{c:1000}{c:1202}Oh... I guessed a little wrong.{p}{c:1003}{c:1201}[Licca: Defense]\n{c:1000}{c:1202}All I can do is return it.{ask}",
+ "0047:8484": "{c:1003}{c:1201}[Licca: Defense]\n{c:1000}{c:1202}All right, just the course I expected!{p}{c:1003}{c:1201}[Licca: Defense]\n{c:1000}{c:1202}Now it's my turn to attack♪{ask}"
+}
