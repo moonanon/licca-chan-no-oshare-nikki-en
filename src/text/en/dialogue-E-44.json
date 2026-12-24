@@ -22,7 +22,7 @@
  "0074:8152": "Moe-chan, you're eating too much.{ask}",
  "0074:8171": "...D-don't upset your stomach.{ask}",
  "0074:8190": "Phew... I'm tired.{ask}",
- "0074:8205": "Still{c:120a}...{p}{c:1202}we didn't organize the cooking very well.{ask}",
+ "0074:8205": "Still{c:120a},{p}{c:1202}we didn't organize the cooking very well.{ask}",
  "0074:8250": "Yeah.{p}Things didn't go smoothly, and we kept the customers waiting quite a lot.{ask}",
  "0074:8306": "It's not just about making things taste good,{p}how fast you make them matters, too.{ask}",
  "0074:8356": "Yes, you're right, Licca.{p}There's a lot more to cooking than you'd think.{p}I learned a lot this time, too.{ask}",
