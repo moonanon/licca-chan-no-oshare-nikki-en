@@ -7,8 +7,8 @@ An English translation of *Licca-chan no Oshare Nikki*, a dress-up life sim rele
 Monogatari* games), made with Takara, the makers of the Licca-chan doll.
 
 This repository holds the translation's source: the build tools, the patch code and the English script
-(`src/text/en/`). It does not contain the game, and no patch file is released: you build the English ROM from your own
-copy.
+(`src/text/en/`). It does not contain the game. A BPS patch is available in
+[releases](https://github.com/moonanon/licca-chan-no-oshare-nikki-en/releases).
 
 The localization is Persona-style: it's still set in Japan, names are in western order, and characters keep their -chan and
 -kun. Jokes, riddles and puns are adapted so they work in English.
@@ -56,6 +56,14 @@ Marvelous name.
 > **Licca:** I wonder what's going to happen here in Heart Hills? I can hardly wait♪
 
 > **Alice:** Mrs. Kayama, I've finished decorating outside.
+
+## Applying the patch
+
+You'll need your own dump of the game (a `.gba` of 8,388,608 bytes, md5 `3faf3e72406462a47821172f48f3dc0b`) and a BPS patcher
+like [Flips](https://github.com/Alcaro/Flips). Grab the `.bps` file from the
+[latest release](https://github.com/moonanon/licca-chan-no-oshare-nikki-en/releases/latest), open it in Flips, pick your dump, and it'll save a patched
+copy that's ready to play. If Flips says the patch isn't intended for your file, you've got a different version of the game or a
+bad dump.
 
 ## Building
 
