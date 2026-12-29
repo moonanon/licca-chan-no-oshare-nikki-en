@@ -527,6 +527,7 @@ instant:                        @ r7 = code << 16, r6 -> text state
     .balign 4
     .global plans_week
 plans_week:                     @ r0 = output, r1 = packed date (month bits 4-7, week bits 14-16) -> r0 = end: "Apr Week 1"
+plans_body:
     push {r4, lr}
     lsls r2, r1, #24
     lsrs r2, r2, #28
@@ -562,6 +563,48 @@ plans_week:                     @ r0 = output, r1 = packed date (month bits 4-7,
     pop {r4}
     pop {r1}
     bx r1
+
+    .balign 4
+    .global save_date
+save_date:                      @ a diary slot: r0 = output, r1 = packed date, r2 = year from 0 -> "Year 1", new row, "Apr Week 1", 0
+    push {r4, r5, lr}
+    adds r4, r1, #0
+    adr r3, 9f
+1:  ldrb r5, [r3]
+    cmp r5, #0
+    beq 2f
+    strb r5, [r0]
+    adds r0, #1
+    adds r3, #1
+    b 1b
+2:  adds r2, #1
+    movs r3, #0x30
+3:  cmp r2, #10
+    blo 4f
+    subs r2, #10
+    adds r3, #1
+    b 3b
+4:  cmp r3, #0x30
+    beq 5f
+    strb r3, [r0]
+    adds r0, #1
+5:  adds r2, #0x30
+    strb r2, [r0]
+    movs r2, #1
+    strb r2, [r0, #1]
+    movs r2, #0x20
+    strb r2, [r0, #2]
+    adds r0, #3
+    adds r1, r4, #0
+    bl plans_body
+    movs r1, #0
+    strb r1, [r0]
+    pop {r4, r5}
+    pop {r1}
+    bx r1
+    .balign 4
+9:  .asciz " Year "
+    .balign 4
     .endif
 
     .balign 4
@@ -749,6 +792,16 @@ def apply(rom: bytearray):
         code += struct.pack('<H', 0xe000 | (end - (at + len(code) + 4)) >> 1 & 0x7ff)
         code += b'\0' * (-(at + len(code)) % 4) + ptr('plans_week')
         assert len(code) <= end - at
+        patch(at, h(was), code + h('c046') * ((end - at - len(code)) // 2))
+    if 'slot' in d:             # the diary slots' date, built in code too: r7 = output, [sp, #4] = packed date, [r6, #1] = year
+        at, end, was, bx_r3 = d['slot']
+        assert rom[bx_r3:bx_r3 + 2] == h('1847'), f'{bx_r3:#x} is not bx r3'
+        off = bx_r3 - (at + 8 + 4)                      # adds r0,r7; ldr r1,[sp,#4]; ldrb r2,[r6,#1]; ldr r3,=save_date; bl bx_r3; b end
+        lit = (at + 14 + 3) & ~3
+        code = h('381c01997278') + struct.pack('<H', 0x4b00 | (lit - ((at + 6 + 4) & ~3)) >> 2)
+        code += struct.pack('<HH', 0xf000 | off >> 12 & 0x7ff, 0xf800 | off >> 1 & 0x7ff)
+        code += struct.pack('<H', 0xe000 | (end - (at + len(code) + 4)) >> 1 & 0x7ff)
+        code += b'\0' * (lit - at - len(code)) + ptr('save_date')
         patch(at, h(was), code + h('c046') * ((end - at - len(code)) // 2))
     jump(g['space'], '11480268117b937a', 'space')
     for k, at in enumerate(g.get('grid_masks', ())):   # name-entry pages: a u16 a row, a bit a cell the cursor may land on (the kana layout has blanks)

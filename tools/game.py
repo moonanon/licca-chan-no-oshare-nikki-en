@@ -32,6 +32,9 @@ DATE = dict(month_base=0, inline=True, suffix=' Week ', hook=0x11b9e, getvar=0x1
             # the Plans list rows ("4月1週" built in code at 0x18f70): (site, end, original bytes, a `bx r3` in bl range)
             plans=(0x18f82, 0x18fba, '00990906090f281c0222f7f780fd02358c20287001358e20287001350099c903490f281c0122f7f772fd'
                                      '01358f2028700135542028700135', 0x2e208),
+            slot=(0x14d42, 0x14dc2, '2020804638707870bd1c71780131281c0122fbf79cfe01359420287001354e2028700135962028700135da202870013501202870013501'
+                  '990906090f281c0222fbf785fe02358c20287001358e2028700135404628700135912028700135e620287001350199c903490f281c0122'
+                  'fbf76efe01358f2028700135542028706c70', 0x2e208),
             months=['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])
 
 # Note Mode's dress-up item names (text/items.py)
@@ -54,6 +57,13 @@ OPTIONS = dict(edits=[(0x26848, '0220', '0120'), (0x2688e, '0128', '0028')], han
 # Single instructions changed in place (text/system.py code_patches): address, old, new.
 CODE_PATCHES = [(0x16cd0, '0920', '0c20'),     # Me screen: the outfit name's colour, 9 (the panel's pale blue) -> 12 (white)
                 (0x12e92, '7520', '6720')]     # name entry's OK box: the opening mark, 81 75 (corner bracket) -> 81 67 (quote)
+# The buffers sentences are joined in: six of 96 bytes inside the script engine's block, with its other data right after them,
+# which a long English sentence overwrote. Now six of JOIN_ROOM bytes at the top of EWRAM, 4 KB the heap no longer gets.
+JOIN_ROOM = 256
+CODE_PATCHES += [
+    (0x19d90, '8023db02', 'fc239b02'), (0x1ab14, '8021c902', 'fc218902'),       # both heap set-ups: EWRAM 0x40000 -> 0x3f000 bytes
+    (0xfe60, '00b50c4a13681978480040184001c621890040181b1800201870116808780130087012681078052801d900201070181c02bc08476c1b0003',
+             '00b50c4a126811780b0208481b18002018700131052900d900211170181c02bc0847c046c046c046c046c04600f00302c046c0466c1b0003')]     # the next buffer
 PROFILE_FIELD = dict(advance=0x1d0da, pos=0x20c64, setup=0x21050, font1=0x7bb0c8, page=0x20bb2,
                      rows=((0x20928, '0473', '0173'),                       # ZIP: pitch from r1 (= 1)
                            (0x2099e, '4174082101734173', '4174017308214173')))  # Num.: store pitch before r1 = 8
